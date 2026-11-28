@@ -30,7 +30,7 @@ async function fromLeafHtml(file){const html=await file.text(),key=getKey(html),
 async function fromZip(file){if(!window.JSZip)throw Error('ZIP 解压组件加载失败，请检查网络后重试。');const zip=await JSZip.loadAsync(file),entry=zip.file('index.html')||Object.values(zip.files).find(x=>!x.dir&&x.name.endsWith('/index.html')),data=zip.file('project.dat')||Object.values(zip.files).find(x=>!x.dir&&x.name.endsWith('/project.dat'));if(!entry||!data)throw Error('ZIP 中找不到 index.html 或 project.dat。');const html=await entry.async('string'),key=getKey(html),bytes=await data.async('uint8array');return decrypt(bytes,key,0)}
 async function extractProject(file){
  if(typeof window.JSZip==='undefined')throw Error('JSZip 依赖未加载，请刷新页面或检查本地文件是否完整。');
- if(typeof window.unpackage!=='function')throw Error('官方解包核心未加载，请刷新页面或检查 unpackager.js 是否存在。');
+ if(typeof unpackage!=='function')throw Error('官方解包核心未加载，请检查 unpackager.js 是否成功加载。');
  const ext=file.name.toLowerCase().split('.').pop();
  if(ext==='zip'||file.type==='application/zip'){
   try{return {type:'sb3',data:await fromZip(file)}}catch(leafError){return await unpackage(file)}
